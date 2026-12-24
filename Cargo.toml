@@ -1,0 +1,24 @@
+[package]
+name = "otel-viewer"
+version = "0.1.0"
+edition = "2024"
+description = "A small native desktop viewer for OpenTelemetry traces during local development"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+# Pins one gpui distribution (gpui 0.3.0). Never add gpui, gpui-pre or gpui-fast next to it.
+gpui-kit = "=1.1.0"
+jiff = "1.1"
+opentelemetry-proto = { version = "0.33", default-features = false, features = ["gen-tonic", "trace"] }
+prost = "0.14"
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros"] }
+tonic = { version = "0.14", features = ["gzip"] }
+tower-http = { version = "0.6", features = ["decompression-gzip"] }
+
+[features]
+# Scripted input and screenshots of the running app, debug builds only.
+driver = ["gpui-kit/driver"]

@@ -14,11 +14,13 @@ request appears as one lane per service, with the calls between them and what fa
 - **Nothing to set up.** One app: no browser, no database, no account.
 - **Stays on your computer.** It listens on localhost only and keeps traces in memory.
 
-Early version. Only built and run on macOS (Apple Silicon) so far.
+Early version, used on macOS (Apple Silicon). On Linux and Windows it builds and passes its tests, but
+nobody has used it there yet.
 
 ## Run
 
-Needs Rust 1.100 (`rust-toolchain.toml` selects it) and Xcode.
+Needs Rust 1.100 (`rust-toolchain.toml` selects it), and Xcode on macOS. The packages for
+Ubuntu are in [ci.yml](.github/workflows/ci.yml).
 
 ```sh
 cargo run --release

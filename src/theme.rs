@@ -108,12 +108,12 @@ pub fn lane_colors(cx: &App) -> LaneColors {
     }
 }
 
-const LIGHT_NAME: &str = "OTel Viewer Light";
-const DARK_NAME: &str = "OTel Viewer Dark";
+const LIGHT_NAME: &str = "Tracelanes Light";
+const DARK_NAME: &str = "Tracelanes Dark";
 
 pub fn init(cx: &mut App) {
     let themes = serde_json::json!({
-        "name": "OTel Viewer",
+        "name": "Tracelanes",
         "themes": [
             { "name": LIGHT_NAME, "mode": "light", "colors": component_colors(&LIGHT) },
             { "name": DARK_NAME, "mode": "dark", "colors": component_colors(&DARK) },

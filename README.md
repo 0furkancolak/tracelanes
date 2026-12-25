@@ -1,4 +1,4 @@
-# otel-viewer
+# Tracelanes
 
 A native desktop viewer for OpenTelemetry traces, for developers who want to see what their services
 do while they run on their own computer. Start it, point your SDK at the default port, and each
@@ -53,7 +53,7 @@ of Node.js.
 - If another program uses the ports, start the viewer with others, and point your app at them:
 
   ```sh
-  OTEL_VIEWER_GRPC_PORT=14317 OTEL_VIEWER_HTTP_PORT=14318 cargo run --release
+  TRACELANES_GRPC_PORT=14317 TRACELANES_HTTP_PORT=14318 cargo run --release
   ```
 
 ## Use

@@ -49,8 +49,12 @@ So the reason to choose this viewer is that it is light and opens large traces a
 
 - **gpui:** `gpui-kit` 1.1.0, which pins `gpui` 0.3.0. It needs Rust newer than 1.97, so
   `rust-toolchain.toml` pins 1.100.0.
-- **OTLP over HTTP (4318) is included**, protobuf bodies only, because many SDKs use HTTP by default.
-- **Loopback only**, and HTTP refuses other content types so a web page cannot post spans.
+- **OTLP over HTTP (4318) is included**, because many SDKs use HTTP by default. It takes protobuf and
+  JSON, which the common exporter of Node.js sends whatever the protocol setting says.
+- **Loopback only**, and HTTP refuses content types that a web page can send without a preflight. No
+  preflight is answered, so a web page cannot post spans.
+- **A port in use is an error**, even where the system allows sharing it: macOS lets a program listen
+  on 127.0.0.1 next to one that listens on all addresses, and spans would go to either of them.
 - **Memory limit in bytes**, not spans. The oldest traces go first, and a trace never evicts itself.
 - **One lane per service**, in order of first appearance. A span takes the topmost free row of its
   lane, so nested and overlapping spans stack (`src/lanes.rs`). This is worked out once per trace,

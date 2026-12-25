@@ -24,20 +24,35 @@ Needs Rust 1.100 (`rust-toolchain.toml` selects it) and Xcode.
 cargo run --release
 ```
 
-The app listens on this computer only:
-
-- `127.0.0.1:4317` for OTLP over gRPC
-- `127.0.0.1:4318` for OTLP over HTTP, protobuf bodies only
-
-These are the default ports, so most OpenTelemetry SDKs need no endpoint setting. If an SDK sends
-JSON, set `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`.
-
 To try it without an instrumented app, send the traces of a small made-up shop, one of which is the
 failed checkout above:
 
 ```sh
 cargo run --release --example demo
 ```
+
+## Connect your app
+
+Any app with an OpenTelemetry SDK can send its traces here. Set this before it starts:
+
+```sh
+export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
+```
+
+Tried with automatic instrumentation in Python (Flask, requests, sqlite3) and with the OTLP exporter
+of Node.js.
+
+- The app listens on this computer only: `127.0.0.1:4317` for gRPC, and `127.0.0.1:4318` for HTTP with
+  protobuf or JSON. SDKs use these ports by default.
+- "Connect an app", below the trace list, has these settings ready to copy, and those for an app in a
+  Docker container and for an OpenTelemetry Collector that sends its traces here too. The last two
+  have not been tried yet.
+- If another program uses the ports, start the viewer with others, and point your app at them:
+
+  ```sh
+  OTEL_VIEWER_GRPC_PORT=14317 OTEL_VIEWER_HTTP_PORT=14318 cargo run --release
+  ```
 
 ## Use
 

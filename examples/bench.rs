@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 
 use gpui_kit::*;
 use otel_viewer::{
-    receiver::{GRPC_PORT, HTTP_PORT, Shared, start},
+    receiver::{Ports, Shared, start},
     store::DEFAULT_CAPACITY_BYTES,
     time_window::TimeWindow,
     view::Viewer,
@@ -127,7 +127,7 @@ async fn run(window: AnyWindowHandle, view: Entity<Viewer>, spans: usize, cx: &m
 fn main() {
     let spans = std::env::args().nth(1).and_then(|a| a.parse().ok()).expect("usage: bench <spans>");
     let shared = Shared::new(DEFAULT_CAPACITY_BYTES);
-    let listening = Ok(start(shared.clone(), GRPC_PORT, HTTP_PORT).unwrap());
+    let listening = Ok(start(shared.clone(), Ports::default()).unwrap());
     gpui_kit::application().with_assets(gpui_kit::assets::Assets).run(move |cx| {
         gpui_kit::init(cx);
         otel_viewer::theme::init(cx);

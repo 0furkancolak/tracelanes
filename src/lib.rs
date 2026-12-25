@@ -1,5 +1,6 @@
 pub mod lanes;
 pub mod merge;
+mod otlp_json;
 pub mod receiver;
 pub mod store;
 pub mod theme;

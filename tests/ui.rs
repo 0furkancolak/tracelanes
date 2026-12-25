@@ -53,6 +53,15 @@ async fn opens_a_trace_selects_a_span_and_follows_new_ones(cx: &mut TestAppConte
         cx.run_until_parked();
     };
 
+    // Before the first trace, the settings are there to copy.
+    cx.update_window(window.into(), |_, window, cx| {
+        window.draw(cx).clear(cx);
+        window.click(("app", 1usize), cx);
+        let copied = cx.read_from_clipboard().and_then(|item| item.text()).unwrap();
+        assert!(copied.ends_with("OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318"), "{copied}");
+    })
+    .unwrap();
+
     receive(spans(1, 3), cx);
     view.read_with(cx, |view, cx| assert_eq!((view.trace_count(cx), view.shown_spans(cx)), (1, 3)));
 

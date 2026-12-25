@@ -1,41 +1,32 @@
 //! What the window shows before the first trace.
 
 use gpui_kit::{
-    component::{ActiveTheme as _, StyledExt as _, label::Label, v_flex},
+    component::{ActiveTheme as _, StyledExt as _, v_flex},
     *,
 };
 
-use crate::receiver::Endpoints;
+use super::connection_help::{render_connection_help, render_setting};
+use crate::receiver::{Endpoints, GRPC_PORT_VARIABLE, HTTP_PORT_VARIABLE};
 
-pub fn render_empty_state(listening: &Result<Endpoints, String>, cx: &App) -> Div {
-    let page = v_flex().size_full().items_center().justify_center().gap_4().text_sm();
-    match listening {
-        Ok(endpoints) => page
+pub fn render_empty_state(listening: &Result<Endpoints, String>, cx: &App) -> Stateful<Div> {
+    let content = v_flex().m_auto().py(px(34.)).items_center().text_sm();
+    let content = match listening {
+        Ok(endpoints) => content
             .child(title("Waiting for the first trace"))
             .child(hint("Start your app with one of these settings, and its traces appear here.", cx))
-            .child(render_exporter_settings(endpoints, cx)),
-        Err(error) => page.child(title("Not receiving traces")).child(hint(
-            format!("{error}. Quit the other collector or viewer, then open this app again."),
-            cx,
-        )),
-    }
+            .child(render_connection_help(endpoints, cx).mt_6()),
+        Err(error) => content
+            .child(title("Not receiving traces"))
+            .child(hint(format!("{error}."), cx))
+            .child(hint("Quit the other collector or viewer, or start this app with other ports:", cx))
+            .child(render_setting("ports", "Other ports", other_ports(), cx).mt_4()),
+    };
+    // Scrolls in a small window.
+    div().id("empty-state").size_full().flex().flex_col().overflow_y_scroll().child(content)
 }
 
-fn render_exporter_settings(endpoints: &Endpoints, cx: &App) -> Div {
-    let theme = cx.theme();
-    let http = format!("OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:{}", endpoints.http.port());
-    let grpc = format!(
-        "OTEL_EXPORTER_OTLP_PROTOCOL=grpc OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:{}",
-        endpoints.grpc.port()
-    );
-    v_flex()
-        .gap_2()
-        .p_4()
-        .rounded(theme.radius)
-        .bg(theme.muted)
-        .font_family(theme.mono_font_family.clone())
-        .child(Label::new(http).id("http-setting").text_sm().selectable(true))
-        .child(Label::new(grpc).id("grpc-setting").text_sm().selectable(true))
+fn other_ports() -> String {
+    format!("export {GRPC_PORT_VARIABLE}=14317\nexport {HTTP_PORT_VARIABLE}=14318")
 }
 
 fn title(text: &'static str) -> Div {

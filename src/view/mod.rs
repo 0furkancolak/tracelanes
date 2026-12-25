@@ -1,5 +1,6 @@
 //! The window: trace list, service lanes and span details.
 
+mod connection_help;
 mod details;
 mod empty_state;
 mod failure;

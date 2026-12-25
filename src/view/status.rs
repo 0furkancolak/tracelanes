@@ -1,18 +1,25 @@
 //! The state of the receiver and the store, below the trace list.
 
 use gpui_kit::{
-    component::{ActiveTheme as _, v_flex},
+    component::{
+        ActiveTheme as _,
+        button::{Button, ButtonVariants as _},
+        h_flex,
+        popover::Popover,
+        v_flex,
+    },
     prelude::FluentBuilder as _,
     *,
 };
 
-use super::format::format_count;
+use super::{connection_help::render_connection_help, format::format_count};
 use crate::{receiver::Endpoints, store::StoreStats, theme::lane_colors};
 
 pub fn render_status(listening: &Result<Endpoints, String>, stats: StoreStats, cx: &App) -> Div {
     let receiving = match listening {
         Ok(Endpoints { grpc, http }) => {
-            div().child(format!("Receiving on {} and {}", grpc.port(), http.port()))
+            let ports = format!("Receiving on {} and {}", grpc.port(), http.port());
+            div().child(ports).child(render_connect_button(Endpoints { grpc: *grpc, http: *http }))
         }
         Err(error) => div().text_color(lane_colors(cx).failure_text).child(format!("Not receiving. {error}")),
     };
@@ -30,4 +37,18 @@ pub fn render_status(listening: &Result<Endpoints, String>, stats: StoreStats, c
         })
         .child(format!("{} in memory", format_count(stats.stored_spans, "span")))
         .child(receiving)
+}
+
+/// Opens the connection help, which the first trace takes off the screen.
+fn render_connect_button(endpoints: Endpoints) -> Div {
+    let help = Popover::new("connection-help")
+        .anchor(Anchor::BottomLeft)
+        .trigger(Button::new("connect").link().px_0().text_size(px(12.)).label("Connect an app"))
+        .content(move |_, window, cx| {
+            let help = render_connection_help(&endpoints, cx);
+            // Leaves room for the button and the margins in a small window.
+            let height = window.viewport_size().height - px(100.);
+            div().id("connection-help-content").max_h(height).overflow_y_scroll().child(help)
+        });
+    h_flex().child(help)
 }

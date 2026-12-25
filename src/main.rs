@@ -1,13 +1,15 @@
 use gpui_kit::{component::TitleBar, *};
 use otel_viewer::{
-    receiver::{GRPC_PORT, HTTP_PORT, Shared, start},
+    receiver::{Ports, Shared, start},
     store::DEFAULT_CAPACITY_BYTES,
     view::Viewer,
 };
 
 fn main() {
     let shared = Shared::new(DEFAULT_CAPACITY_BYTES);
-    let listening = start(shared.clone(), GRPC_PORT, HTTP_PORT).map_err(|error| format!("{error:#}"));
+    let listening = Ports::from_env()
+        .and_then(|ports| start(shared.clone(), ports))
+        .map_err(|error| format!("{error:#}"));
     gpui_kit::application().with_assets(gpui_kit::assets::Assets).run(move |cx| {
         gpui_kit::init(cx);
         otel_viewer::theme::init(cx);

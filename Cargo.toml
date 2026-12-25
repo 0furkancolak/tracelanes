@@ -1,5 +1,5 @@
 [package]
-name = "otel-viewer"
+name = "tracelanes"
 version = "0.1.0"
 edition = "2024"
 description = "A small native desktop viewer for OpenTelemetry traces during local development"

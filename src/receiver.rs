@@ -27,8 +27,8 @@ use tower_http::decompression::RequestDecompressionLayer;
 
 use crate::{otlp_json, store::Store};
 
-pub const GRPC_PORT_VARIABLE: &str = "OTEL_VIEWER_GRPC_PORT";
-pub const HTTP_PORT_VARIABLE: &str = "OTEL_VIEWER_HTTP_PORT";
+pub const GRPC_PORT_VARIABLE: &str = "TRACELANES_GRPC_PORT";
+pub const HTTP_PORT_VARIABLE: &str = "TRACELANES_HTTP_PORT";
 const MAX_REQUEST_BYTES: usize = 64 * 1024 * 1024;
 
 /// The store, and a signal that it changed.

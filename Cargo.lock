@@ -5259,22 +5259,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "otel-viewer"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "axum",
- "gpui-kit",
- "jiff 1.1.1",
- "opentelemetry-proto",
- "prost",
- "serde_json",
- "tokio",
- "tonic",
- "tower-http",
-]
-
-[[package]]
 name = "page_size"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7632,6 +7616,22 @@ name = "tower-service"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3"
+
+[[package]]
+name = "tracelanes"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "axum",
+ "gpui-kit",
+ "jiff 1.1.1",
+ "opentelemetry-proto",
+ "prost",
+ "serde_json",
+ "tokio",
+ "tonic",
+ "tower-http",
+]
 
 [[package]]
 name = "tracing"

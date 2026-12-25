@@ -1,5 +1,5 @@
 use gpui_kit::{component::TitleBar, *};
-use otel_viewer::{
+use tracelanes::{
     receiver::{Ports, Shared, start},
     store::DEFAULT_CAPACITY_BYTES,
     view::Viewer,
@@ -12,7 +12,7 @@ fn main() {
         .map_err(|error| format!("{error:#}"));
     gpui_kit::application().with_assets(gpui_kit::assets::Assets).run(move |cx| {
         gpui_kit::init(cx);
-        otel_viewer::theme::init(cx);
+        tracelanes::theme::init(cx);
         cx.on_window_closed(|cx, _| cx.quit()).detach();
         let bounds = Bounds::centered(None, size(px(1400.), px(900.)), cx);
         let options = WindowOptions {

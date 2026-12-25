@@ -38,11 +38,11 @@ fn setups(endpoints: &Endpoints) -> [Setup; 3] {
         Setup {
             id: "collector",
             title: "An OpenTelemetry Collector",
-            explanation: "Add otlp/viewer to the exporters of its traces pipeline too. \
+            explanation: "Add otlp/tracelanes to the exporters of its traces pipeline too. \
                           Its other exporters stay as they are."
                 .into(),
             setting: format!(
-                "exporters:\n  otlp/viewer:\n    endpoint: 127.0.0.1:{grpc}\n    tls:\n      insecure: true"
+                "exporters:\n  otlp/tracelanes:\n    endpoint: 127.0.0.1:{grpc}\n    tls:\n      insecure: true"
             ),
         },
     ]

@@ -7,7 +7,7 @@ use gpui_kit::{
     AppContext as _, Focusable as _, TestAppContext, base::Root, px, size, test::TestWindowExt as _,
 };
 use opentelemetry_proto::tonic::trace::v1::{ResourceSpans, ScopeSpans, Span};
-use otel_viewer::{
+use tracelanes::{
     receiver::{Endpoints, Shared},
     view::Viewer,
 };
@@ -34,7 +34,7 @@ fn spans(trace: u8, count: u8) -> Vec<ResourceSpans> {
 async fn opens_a_trace_selects_a_span_and_follows_new_ones(cx: &mut TestAppContext) {
     cx.update(|cx| {
         gpui_kit::init(cx);
-        otel_viewer::theme::init(cx);
+        tracelanes::theme::init(cx);
     });
     let shared = Shared::new(usize::MAX);
     let mut content = None;

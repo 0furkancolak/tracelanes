@@ -5,7 +5,7 @@
 use std::time::{Duration, Instant};
 
 use gpui_kit::*;
-use otel_viewer::{
+use tracelanes::{
     receiver::{Ports, Shared, start},
     store::DEFAULT_CAPACITY_BYTES,
     time_window::TimeWindow,
@@ -130,7 +130,7 @@ fn main() {
     let listening = Ok(start(shared.clone(), Ports::default()).unwrap());
     gpui_kit::application().with_assets(gpui_kit::assets::Assets).run(move |cx| {
         gpui_kit::init(cx);
-        otel_viewer::theme::init(cx);
+        tracelanes::theme::init(cx);
         let bounds = Bounds::centered(None, size(px(1400.), px(900.)), cx);
         let options =
             WindowOptions { window_bounds: Some(WindowBounds::Windowed(bounds)), ..Default::default() };

@@ -1,0 +1,126 @@
+# Read by packaging/licenses.py.
+
+# Copyright holders of crates that come without a licence file. The first entry that fits counts.
+# "source" says where the name was found.
+
+[[holder]]
+crates = ["accesskit*"]
+notice = "Copyright The AccessKit Authors (Matt Campbell, Arnold Loubriat, Google LLC, Leonard de Ruijter)"
+source = "https://github.com/AccessKit/accesskit AUTHORS"
+
+[[holder]]
+crates = ["harfrust *"]
+notice = "Copyright (c) HarfBuzz developers\nCopyright (c) 2020 Yevhenii Reizner"
+source = "https://github.com/harfbuzz/harfrust LICENSE"
+
+[[holder]]
+crates = ["lyon_geom *", "lyon_path *"]
+notice = "Copyright (c) 2013 Nicolas Silva"
+source = "https://github.com/nical/lyon LICENSE-MIT"
+
+[[holder]]
+crates = ["mac-notification-sys *"]
+notice = "Copyright (c) 2017 Felix Döring"
+source = "https://github.com/h4llow3En/mac-notification-sys LICENSE-MIT"
+
+[[holder]]
+crates = ["objc2 0.5.*"]
+notice = "Copyright 2026 Mads Marquart\nAuthors named in Cargo.toml: Steven Sheldon, Mads Marquart"
+source = "https://github.com/madsmtm/objc2 LICENSE-MIT.txt"
+
+[[holder]]
+crates = ["block2 *", "dispatch2 *", "objc-sys *", "objc2 *", "objc2-*"]
+notice = "Copyright 2026 Mads Marquart"
+source = "https://github.com/madsmtm/objc2 LICENSE-MIT.txt"
+
+[[holder]]
+crates = ["pathfinder_*"]
+notice = "Copyright (c) 2010 The Rust Project Developers\nCopyright (c) 2019-2020 The Pathfinder Project Developers"
+source = "https://github.com/servo/pathfinder LICENSE-MIT and the source files"
+
+[[holder]]
+crates = ["profiling *", "profiling-procmacros *"]
+notice = "Copyright (c) 2020 Philip Degarmo and other contributors"
+source = "https://github.com/aclysma/profiling LICENSE-MIT"
+
+[[holder]]
+crates = ["seahash *"]
+notice = "Copyright holder not stated. Authors named in Cargo.toml: ticki, Tom Almeida"
+source = "https://gitlab.redox-os.org/redox-os/seahash LICENSE names nobody"
+
+[[holder]]
+crates = ["svg_fmt *"]
+notice = "Copyright (c) 2019 Nicolas Silva"
+source = "https://github.com/nical/rust_debug LICENSE"
+
+[[holder]]
+crates = ["taffy *"]
+notice = "Copyright (c) 2018 Visly Inc.\nCopyright (c) 2026 Taffy Authors"
+source = "https://github.com/DioxusLabs/taffy LICENSE"
+
+[[holder]]
+crates = ["wayland-protocols-plasma *"]
+notice = "Copyright (c) 2015 Elinor Berger"
+source = "LICENSE.txt of the crate"
+
+[[holder]]
+crates = ["zed-xim-*"]
+notice = "Copyright (c) 2020 Riey"
+source = "https://github.com/Riey/xim-rs LICENSE"
+
+[[holder]]
+crates = ["tauri-winrt-notification *"]
+notice = "Copyright 2017-2022 allenbenz\nCopyright (c) 2017 - Present Tauri Apps Contributors"
+source = "https://github.com/tauri-apps/winrt-notification LICENSE_MIT and src/lib.rs"
+
+[[holder]]
+crates = ["windows *", "windows-*", "windows_*"]
+notice = "Copyright (c) Microsoft Corporation."
+source = "https://github.com/microsoft/windows-rs license-mit"
+
+[[holder]]
+crates = ["granit-parser *"]
+notice = "Copyright (c) 2015 Chen Yuheng\nCopyright (c) 2023 Ethiraric\nCopyright (c) 2026 Bourumir Wyngs"
+source = "LICENSE and .licenses of the crate"
+
+[[holder]]
+crates = ["mac 0.1.1"]
+notice = "Copyright holder not stated. Author named in Cargo.toml: Jonathan Reem"
+source = "https://github.com/reem/rust-mac has no licence file"
+
+[[holder]]
+crates = ["rust-i18n-*"]
+notice = "Copyright (c) 2021 Longbridge"
+source = "https://github.com/longbridge/rust-i18n LICENSE"
+
+# Notices that cargo-about does not know. A file is in the repository, or "crate version:path".
+
+[[extra]]
+title = "Source code of software under the Mozilla Public License 2.0"
+text = """
+option-ext 0.2.0 is used unchanged. Its source code is at
+https://crates.io/api/v1/crates/option-ext/0.2.0/download and https://github.com/soc/option-ext"""
+
+[[extra]]
+title = "Interface definitions of KDE Plasma, GNU Lesser General Public License 2.1 or later (Linux only)"
+text = """
+The Linux program contains code generated from blur.xml, a file in wayland-protocols-plasma 0.3.12:
+Copyright 2015 Martin Gräßlin
+Copyright 2015 Marco Martin
+The file is used unchanged. Its source code is at
+https://crates.io/api/v1/crates/wayland-protocols-plasma/0.3.12/download
+The source code of the whole program, with Cargo.lock, is at https://github.com/0furkancolak/tracelanes
+It can be built again with a changed version of that file. The macOS program does not contain it."""
+files = ["wayland-protocols-plasma 0.3.12:plasma-wayland-protocols/LICENSES/LGPL-2.1-or-later.txt"]
+
+[[extra]]
+title = "Parts of AccessKit derived from Chromium"
+files = ["packaging/licenses/accesskit-chromium.txt"]
+
+[[extra]]
+title = "Unicode data in harfrust"
+files = ["packaging/licenses/harfrust-unicode.txt"]
+
+[[extra]]
+title = "Icons of Lucide in the window and in the logo"
+files = ["gpui-kit-assets 1.1.0:LICENSE-LUCIDE"]

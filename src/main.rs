@@ -1,3 +1,6 @@
+// Without this, a release on Windows opens a console beside its window.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 use gpui_kit::{component::TitleBar, *};
 use tracelanes::{
     receiver::{Ports, Shared, start},
@@ -6,6 +9,10 @@ use tracelanes::{
 };
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--version") {
+        println!("tracelanes {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
     let shared = Shared::new(DEFAULT_CAPACITY_BYTES);
     let listening = Ports::from_env()
         .and_then(|ports| start(shared.clone(), ports))

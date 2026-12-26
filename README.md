@@ -17,7 +17,26 @@ request appears as one lane per service, with the calls between them and what fa
 Early version, used on macOS (Apple Silicon). On Linux and Windows it builds and passes its tests, but
 nobody has used it there yet.
 
-## Run
+## Install
+
+On macOS with [Homebrew](https://brew.sh), for Apple Silicon and Intel:
+
+```sh
+brew install --cask 0furkancolak/tap/tracelanes
+```
+
+On Windows with [Scoop](https://scoop.sh):
+
+```powershell
+scoop bucket add 0furkancolak https://github.com/0furkancolak/scoop-bucket
+scoop install tracelanes
+```
+
+Installers are on [the page of the latest release](https://github.com/0furkancolak/tracelanes/releases/latest):
+`.dmg` for Mac, `-setup.exe` for Windows, `.deb` for Debian and Ubuntu. The Mac app is approved by Apple.
+The Windows file is not signed, so Windows warns when it is opened.
+
+## Build from source
 
 Needs Rust 1.100 (`rust-toolchain.toml` selects it), and Xcode on macOS. The packages for
 Ubuntu are in [ci.yml](.github/workflows/ci.yml).
@@ -98,9 +117,5 @@ A last argument of 500 makes `loadgen` run 500 workers at once in one trace. `DE
 
 ## License
 
-Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT)
-at your option.
-
-Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the
-work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any
-additional terms or conditions.
+[Apache-2.0](LICENSE). The licences of the libraries, fonts and icons in the packages are in
+[THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).

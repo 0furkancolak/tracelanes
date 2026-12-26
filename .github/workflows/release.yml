@@ -1,0 +1,113 @@
+name: Release
+# Runs for a version tag, or by hand to try the packages. macOS runners cost ten times the
+# minutes of Linux in a private repository, so this never runs for a pull request.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-22.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - if: runner.os == 'macOS'
+        run: rustup target add x86_64-apple-darwin
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libfontconfig-dev libfreetype-dev libwayland-dev libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev
+      - name: Check that the tag is the version in Cargo.toml
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+      - run: cargo test --locked
+      - name: Load the signing certificate
+        if: runner.os == 'macOS'
+        env:
+          CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          if [ -z "$CERTIFICATE" ]; then
+            echo "::warning::No certificate, the package gets an ad-hoc signature"
+            exit 0
+          fi
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          keychain_password=$(openssl rand -hex 20)
+          echo "$CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$keychain_password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          identity=$(security find-identity -v -p codesigning "$keychain" | sed -n 's/.*"\(Developer ID Application.*\)"/\1/p' | head -1)
+          test -n "$identity"
+          echo "SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+      - run: packaging/package.sh
+      - run: packaging/installers.sh
+      - run: packaging/try-installers.sh
+      - name: Let Apple check the package
+        if: runner.os == 'macOS' && env.SIGN_IDENTITY != ''
+        env:
+          KEY: ${{ secrets.NOTARY_KEY }}
+          KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          ISSUER: ${{ secrets.NOTARY_ISSUER }}
+        run: |
+          key="$RUNNER_TEMP/notary.p8"
+          echo "$KEY" | base64 --decode > "$key"
+          archive=$(ls dist/*.zip)
+          xcrun notarytool submit "$archive" --key "$key" --key-id "$KEY_ID" --issuer "$ISSUER" --wait | tee result.txt
+          rm "$key"
+          grep -q "status: Accepted" result.txt
+          folder="${archive%.zip}"
+          for app in "$folder"/*.app; do
+            [ -d "$app" ] || continue
+            xcrun stapler staple "$app"
+            rm "$archive"
+            ditto -c -k --keepParent "$folder" "$archive"
+            # The disk image holds the app that now carries Apple's approval, and is approved itself.
+            packaging/installers.sh
+            echo "$KEY" | base64 --decode > "$key"
+            xcrun notarytool submit "$folder.dmg" --key "$key" --key-id "$KEY_ID" --issuer "$ISSUER" --wait | tee result.txt
+            rm "$key"
+            grep -q "status: Accepted" result.txt
+            xcrun stapler staple "$folder.dmg"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+            dist/*.dmg
+            dist/*-setup.exe
+            dist/*.deb
+          if-no-files-found: error
+  draft:
+    if: github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - run: sha256sum -- * > SHA256SUMS.txt && mv SHA256SUMS.txt SHA256SUMS
+      # A draft is visible only to the owner of the repository, who publishes it by hand.
+      - run: gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes -- *
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

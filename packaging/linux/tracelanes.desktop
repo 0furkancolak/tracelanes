@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Tracelanes
+Comment=See OpenTelemetry traces while you develop
+Comment[tr]=Geliştirirken OpenTelemetry trace'lerini gösterir
+Exec=tracelanes
+TryExec=tracelanes
+Icon=tracelanes
+Terminal=false
+Categories=Development;
+Keywords=opentelemetry;otlp;trace;tracing;spans;
+StartupWMClass=tracelanes

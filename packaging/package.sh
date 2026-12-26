@@ -89,7 +89,7 @@ done
 
 rm -rf "dist/$folder"
 mkdir -p "dist/$folder/docs"
-cp "$binary" LICENSE THIRD_PARTY_LICENSES.txt README.md CHANGELOG.md "dist/$folder/"
+cp "$binary" LICENSE THIRD_PARTY_LICENSES.txt README*.md CHANGELOG.md "dist/$folder/"
 # The pictures of the README.
 cp docs/demo-light.png docs/demo-dark.png "dist/$folder/docs/"
 

@@ -112,12 +112,10 @@ The strip on top shows the whole trace and which part is in view, and its window
 
 ## Limits
 
-- **This is an early version, used on macOS with Apple Silicon.** It builds and passes its tests on Linux and Windows, but nobody has used it there yet.
 - Traces only. Logs and metrics are not received.
 - Nothing is saved: closing the app drops all spans.
 - The store holds about 512 MB. After that the oldest traces are removed, and the text below the trace list says so.
 - There is no search yet.
-- Tried with automatic instrumentation in Python (Flask, requests, sqlite3) and with the OTLP exporter of Node.js. The settings for Docker and for the Collector have not been tried yet.
 - "Called by a span that has not arrived" means that the parent is missing.
 - Values longer than 2,000 characters are cut in the details panel, and service colours repeat after seven services.
 

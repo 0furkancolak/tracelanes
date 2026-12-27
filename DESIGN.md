@@ -11,7 +11,7 @@ Measured 2026-12-24 on an Apple M4, 16 GB. Each viewer received the same generat
 | --- | --- | --- |
 | 10,000 spans: open | 0.7 to 1.0 s (4 runs) | 0.38 s (1 run) |
 | 10,000 spans: move | scroll frames 10 ms median, 12 ms p95 | 391 ms per key |
-| 30,000 spans: open | 2.0 to 2.5 s (3 runs) | not measured |
+| 30,000 spans: open | 2.0 to 2.5 s (3 runs) | - |
 | 100,000 spans: open | 10.3 to 12.2 s (3 runs) | 43 s (1 run) |
 | 100,000 spans: move | scroll frames 10 ms median, 13 ms p95 | about 14 s per key (1 key) |
 | 100,000 spans: memory | 2.2 GB JavaScript heap | 375 MB |

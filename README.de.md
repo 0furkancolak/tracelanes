@@ -112,12 +112,10 @@ Der Streifen oben zeigt den ganzen Trace und den sichtbaren Teil, sein Fenster u
 
 ## Grenzen
 
-- **Dies ist eine frühe Version, benutzt unter macOS mit Apple Silicon.** Unter Linux und Windows lässt sie sich bauen und besteht ihre Tests, aber dort hat sie noch niemand benutzt.
 - Nur Traces. Logs und Metriken werden nicht angenommen.
 - Nichts wird gespeichert: Beim Schließen der App sind alle Spans weg.
 - Der Speicher fasst etwa 512 MB. Danach werden die ältesten Traces entfernt, und der Text unter der Trace-Liste sagt das.
 - Eine Suche gibt es noch nicht.
-- Getestet mit automatischer Instrumentierung in Python (Flask, requests, sqlite3) und mit dem OTLP-Exporter von Node.js. Die Einstellungen für Docker und den Collector wurden noch nicht getestet.
 - "Called by a span that has not arrived" bedeutet, dass der aufrufende Span fehlt.
 - Werte über 2.000 Zeichen werden in den Details gekürzt, und die Farben der Dienste wiederholen sich nach sieben Diensten.
 

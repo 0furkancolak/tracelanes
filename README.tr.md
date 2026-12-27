@@ -112,12 +112,10 @@ Listedeki bir isteğe, ardından bir bloğa tıklayabilirsiniz. Kaydırmak veya 
 
 ## Sınırlar
 
-- **Bu erken bir sürümdür ve Apple Silicon işlemcili macOS'ta kullanıldı.** Linux ve Windows'ta derlenir ve testleri geçer, ama orada henüz kimse kullanmadı.
 - Yalnızca trace alır. Log ve metrik almaz.
 - Hiçbir şey saklanmaz, uygulama kapanınca bütün span'ler silinir.
 - Bellekte yaklaşık 512 MB tutar. Sonrasında en eski trace'ler silinir ve bu, trace listesinin altında yazar.
 - Henüz arama yoktur.
-- Python'da (Flask, requests, sqlite3) otomatik izlemeyle ve Node.js'in OTLP aktarıcısıyla denendi. Docker ve Collector ayarları henüz denenmedi.
 - "Called by a span that has not arrived" yazısı, çağıran span'in eksik olduğunu gösterir.
 - Ayrıntı panelinde 2.000 karakterden uzun değerler kesilir, servis renkleri yedi servisten sonra yinelenir.
 

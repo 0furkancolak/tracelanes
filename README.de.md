@@ -36,6 +36,7 @@ Tracelanes öffnet sich und lauscht auf den Standardports von OpenTelemetry. Sob
 - **Nichts einzurichten.** Eine App: kein Browser, keine Datenbank, kein Konto.
 - **Bleibt auf Ihrem Rechner.** Es lauscht nur auf localhost und hält Traces im Arbeitsspeicher.
 - **gRPC und HTTP.** Es nimmt OTLP über gRPC an und über HTTP als Protobuf oder JSON.
+- **Aktualisierungen.** Das Fenster meldet eine neue Version und installiert sie, wenn Sie klicken. Unter Linux öffnet es die Download-Seite. Die tägliche Anfrage bei GitHub lässt sich über **Updates** unterhalb der Trace-Liste abschalten.
 
 Ein einzelner Trace mit 100.000 Spans:
 

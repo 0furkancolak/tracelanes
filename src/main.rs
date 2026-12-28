@@ -5,8 +5,10 @@ use gpui_kit::{component::TitleBar, *};
 use tracelanes::{
     receiver::{Ports, Shared, start},
     store::DEFAULT_CAPACITY_BYTES,
-    view::Viewer,
+    view::{CHECKS_LABEL, ChangeUpdateChecks, LOOK_LABEL, LookForUpdate, Viewer},
 };
+
+actions!(tracelanes, [Quit]);
 
 fn main() {
     if std::env::args().nth(1).as_deref() == Some("--version") {
@@ -20,6 +22,7 @@ fn main() {
     gpui_kit::application().with_assets(gpui_kit::assets::Assets).run(move |cx| {
         gpui_kit::init(cx);
         tracelanes::theme::init(cx);
+        set_menus(cx);
         cx.on_window_closed(|cx, _| cx.quit()).detach();
         let bounds = Bounds::centered(None, size(px(1400.), px(900.)), cx);
         let options = WindowOptions {
@@ -33,4 +36,16 @@ fn main() {
         .detach_and_log_err(cx);
         cx.activate(true);
     });
+}
+
+/// The menu bar of macOS. The window has the commands for updates below the list of traces.
+fn set_menus(cx: &mut App) {
+    cx.on_action(|_: &Quit, cx| cx.quit());
+    cx.bind_keys([KeyBinding::new(if cfg!(target_os = "macos") { "cmd-q" } else { "ctrl-q" }, Quit, None)]);
+    cx.set_menus([Menu::new("Tracelanes").items([
+        MenuItem::action(LOOK_LABEL, LookForUpdate),
+        MenuItem::action(CHECKS_LABEL, ChangeUpdateChecks),
+        MenuItem::separator(),
+        MenuItem::action("Quit Tracelanes", Quit),
+    ])]);
 }

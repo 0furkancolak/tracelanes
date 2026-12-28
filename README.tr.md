@@ -36,6 +36,7 @@ Tracelanes açılır ve OpenTelemetry'nin varsayılan portlarını dinler. Uygul
 - **Ayrıca kurulacak bir şey yoktur.** Tek uygulamadır: tarayıcı, veritabanı ve hesap gerekmez.
 - **Bilgisayarınızda kalır.** Yalnızca localhost'u dinler ve trace'leri bellekte tutar.
 - **gRPC ve HTTP.** OTLP'yi gRPC ile, HTTP üzerinden de protobuf veya JSON olarak kabul eder.
+- **Güncelleme.** Yeni sürüm çıkınca pencere haber verir, tıkladığınızda indirip kurar. Linux'ta indirme sayfasını açar. GitHub'a günde bir bakar, bunu listenin altındaki **Updates** düğmesinden kapatabilirsiniz.
 
 100.000 span'lık tek bir trace:
 

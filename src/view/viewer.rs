@@ -19,6 +19,7 @@ use super::{
     status::render_status,
     trace_header::render_trace_header,
     trace_list::{ListedTrace, TraceChosen, TraceList},
+    update_bar::{self, UpdateBar},
 };
 use crate::{
     lanes::LaneLayout,
@@ -40,6 +41,7 @@ pub struct Viewer {
     /// The last known summary, which outlives the trace's removal from the store.
     open_trace: Option<TraceSummary>,
     opening: Task<()>,
+    updates: Entity<UpdateBar>,
     _refreshing: Task<()>,
     _subscriptions: [Subscription; 3],
 }
@@ -62,6 +64,8 @@ impl Viewer {
                 Theme::sync_system_appearance(Some(window), cx);
             }),
         ];
+        let focus = trace_list.focus_handle(cx);
+        let updates = cx.new(|cx| UpdateBar::new(update_look(cx), focus, cx));
         let refreshing = cx.spawn({
             let shared = shared.clone();
             async move |viewer, cx| refresh_on_changes(viewer, shared, cx).await
@@ -74,6 +78,7 @@ impl Viewer {
             lanes,
             open_trace: None,
             opening: Task::ready(()),
+            updates,
             _refreshing: refreshing,
             _subscriptions: subscriptions,
         }
@@ -192,8 +197,23 @@ impl Viewer {
     }
 }
 
+/// The colours for the bar about updates.
+fn update_look(cx: &App) -> update_bar::Look {
+    let theme = cx.theme();
+    update_bar::Look {
+        background: theme.background,
+        border: theme.border,
+        text: theme.foreground,
+        accent: theme.primary,
+        accent_text: theme.primary_foreground,
+        hover: theme.muted,
+    }
+}
+
 impl Render for Viewer {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let look = update_look(cx);
+        self.updates.update(cx, |bar, _| bar.set_look(look));
         let is_beside = window.viewport_size().width >= MIN_WIDTH_FOR_DETAILS_BESIDE;
         let content = if self.trace_count(cx) == 0 {
             render_empty_state(&self.listening, cx).into_any_element()
@@ -231,7 +251,10 @@ impl Render for Viewer {
             .size_full()
             .bg(cx.theme().background)
             .text_color(cx.theme().foreground)
-            .child(content)
+            .flex()
+            .flex_col()
+            .child(div().flex_1().min_h_0().w_full().child(content))
+            .child(self.updates.clone())
             .child(title_bar)
     }
 }

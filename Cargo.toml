@@ -1,9 +1,10 @@
 [package]
 name = "tracelanes"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 description = "A small native desktop viewer for OpenTelemetry traces during local development"
 license = "Apache-2.0"
+repository = "https://github.com/0furkancolak/tracelanes"
 publish = false
 
 [dependencies]

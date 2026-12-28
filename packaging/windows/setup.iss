@@ -40,11 +40,21 @@ Source: "packaging\windows\icon.ico"; DestDir: "{app}"
 #if GetEnv("APP_WINDOW") != ""
 [Icons]
 Name: "{autoprograms}\{#DisplayName}"; Filename: "{app}\{#Name}.exe"; Parameters: "{#GetEnv("APP_ARGUMENTS")}"; IconFilename: "{app}\icon.ico"
+
+; Only an update from inside the program asks for this.
+[Run]
+Filename: "{app}\{#Name}.exe"; Parameters: "{#GetEnv("APP_ARGUMENTS")}"; Flags: nowait; Check: StartsAgain
 #endif
 
 [Code]
 const
   EnvironmentKey = 'Environment';
+
+{ True for an update that the running program started. }
+function StartsAgain(): Boolean;
+begin
+  Result := ExpandConstant('{param:startagain|no}') = 'yes';
+end;
 
 { The PATH of the user without this program, so that a second installation adds it only once. }
 function PathWithoutProgram(): String;

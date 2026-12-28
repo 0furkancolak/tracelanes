@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
-use gpui_kit::{prelude::FluentBuilder as _, *};
+use gpui_kit::*;
 
 use crate::update::choice::{self, Checks};
 use crate::update::{self, Version, Way};

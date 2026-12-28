@@ -23,3 +23,6 @@ tower-http = { version = "0.6", features = ["decompression-gzip"] }
 [features]
 # Scripted input and screenshots of the running app, debug builds only.
 driver = ["gpui-kit/driver"]
+
+[dev-dependencies]
+tempfile = "3.27.0"
